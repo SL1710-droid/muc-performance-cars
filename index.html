@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MUC Performance Cars</title>
+  <meta name="description" content="Wir finden & vermitteln dein Traumauto – schnell, sicher, fair. München & DACH." />
+  <!-- Tailwind via CDN (einfach & schnell) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-black"></div>
+        <span class="font-semibold">MUC Performance Cars</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#leistungen" class="hover:underline">Leistungen</a>
+        <a href="#ablauf" class="hover:underline">Ablauf</a>
+        <a href="#preise" class="hover:underline">Preise</a>
+        <a href="#kontakt" class="hover:underline">Kontakt</a>
+      </nav>
+      <a href="#kontakt" class="inline-flex items-center rounded-2xl px-4 py-2 bg-black text-white text-sm shadow">Jetzt anfragen</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1603386329225-868f9b1ee0c1?auto=format&fit=crop&w=1600&q=80')">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 px-4 py-24 items-center bg-black/50">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-white">Wir finden & vermitteln dein Traumauto – <span class="underline decoration-amber-400">schnell, sicher, fair</span>.</h1>
+        <p class="mt-4 text-lg text-gray-200">Spezialisiert auf Performance-Cars (BMW M, AMG, RS) und US-Modelle (Dodge, Ford). Wir übernehmen die Suche, Prüfung, Verhandlung und Übergabe – du fährst.</p>
+        <ul class="mt-6 space-y-2 text-sm text-gray-200">
+          <li>✅ Netzwerk aus Händlern & Privatverkäufern in München & DACH</li>
+          <li>✅ Technische Vorprüfung & Preis-Check</li>
+          <li>✅ Sichere Abwicklung & Zulassungsservice</li>
+        </ul>
+        <div class="mt-6 flex gap-3">
+          <a href="#kontakt" class="rounded-2xl px-5 py-3 bg-amber-500 text-black shadow">Kostenloses Erstgespräch</a>
+          <a href="#ablauf" class="rounded-2xl px-5 py-3 bg-white/80 border text-black">So funktioniert's</a>
+        </div>
+        <p class="mt-3 text-xs text-gray-300">Kein Eigenhandel – reine Vermittlung. Impressum & Datenschutz siehe unten.</p>
+      </div>
+
+      <!-- FORMULAR (Netlify) -->
+      <div class="bg-white/90 p-6 rounded-3xl shadow-sm border">
+        <div class="rounded-2xl border p-4 bg-white">
+          <div class="text-sm font-semibold">Schnellanfrage</div>
+          <p class="text-xs text-gray-500">Wir melden uns innerhalb von 24h.</p>
+          <form name="schnellanfrage" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-4 grid gap-3">
+            <input type="hidden" name="form-name" value="schnellanfrage" />
+            <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+            <input class="border rounded-xl px-3 py-2" name="name" placeholder="Name" required />
+            <input class="border rounded-xl px-3 py-2" name="email" type="email" placeholder="E-Mail" required />
+            <input class="border rounded-xl px-3 py-2" name="telefon" placeholder="Telefon" />
+            <textarea class="border rounded-xl px-3 py-2" name="anliegen" placeholder="Was suchst du? (z.B. Audi RS5, Budget 65k, max. 40.000 km)" rows="4"></textarea>
+            <label class="flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" class="w-4 h-4" required />Ich akzeptiere die Datenverarbeitung.</label>
+            <button type="submit" class="rounded-2xl px-4 py-2 bg-black text-white">Anfrage senden</button>
+            <span class="text-[11px] text-gray-500">(Formular läuft kostenlos über Netlify Forms)</span>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-xs text-gray-600">
+      <div class="font-semibold">Rechtliches (DE)</div>
+      <ul class="list-disc ml-5 mt-2 space-y-1">
+        <li>Impressumspflicht nach §5 TMG – Kontaktdaten, Verantwortlicher, USt-ID.</li>
+        <li>Datenschutzerklärung (DSGVO): Zweck, Rechtsgrundlage, Speicherdauer, Rechte, Kontakt DSB.</li>
+      </ul>
+      <p class="mt-4">© <span id="y"></span> MUC Performance Cars – Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
